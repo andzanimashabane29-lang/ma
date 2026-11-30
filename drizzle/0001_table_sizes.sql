@@ -1,0 +1,1 @@
+ALTER TABLE orders ADD COLUMN seats INTEGER CHECK (seats IN (2, 4));
