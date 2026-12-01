@@ -1,4 +1,5 @@
 import { menu, money } from './catalog.js';
+import { generatedMenuPhotos } from './menu-photos.js';
 import { api, cartKey, pendingKey, load, save, setCount, escapeHtml } from './common.js';
 
 const lookup = id => document.getElementById(id);
@@ -56,7 +57,9 @@ function drawMenu() {
   grid.innerHTML = [...groups].map(([label,items]) => `<section class="menu-category"><h2>${escapeHtml(label)}</h2><div class="menu-items">
     ${items.map(item => {
       const name = escapeHtml(item.name);
-      return `<article class="menu-line">${item.photo ? `<img src="assets/${item.photo}.webp" alt="" loading="lazy" decoding="async">` : ''}
+      const illustration = !item.photo && generatedMenuPhotos[item.id];
+      const photo = item.photo ? 'assets/' + item.photo + '.webp' : illustration ? 'assets/menu-photos/' + illustration + '.webp' : '';
+      return `<article class="menu-line">${photo ? `<figure class="menu-photo"><img src="${photo}" alt="" width="240" height="240" loading="lazy" decoding="async">${illustration ? '<figcaption>Illustration</figcaption>' : ''}</figure>` : ''}
       <div class="menu-line-copy"><h3>${name}</h3>${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}</div>
       <strong>${item.id === 'strips' ? 'From ' : ''}${money(item.price)}</strong>
       <button class="button dark" type="button" data-add="${item.id}" aria-label="Add ${name}">Add</button></article>`;
