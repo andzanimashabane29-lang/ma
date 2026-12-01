@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="View and manage kitchen orders."><meta name="theme-color" content="#000000">
+<title>Kitchen dashboard | Madesu’s Craft Burger</title><link rel="stylesheet" href="assets/site.css"><script type="module" src="assets/kitchen.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Madesu’s Craft Burger, home"><img src="assets/madesus-wordmark.webp" width="382" height="309" alt="Madesu’s Craft Burger"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span aria-hidden="true"></span> Explore</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="menu.html?section=Food">Food</a>
+      <a href="menu.html?section=Drinks">Drinks</a>
+      <a href="index.html#at-the-table">Our story</a>
+      <a href="account.html">Account</a>
+      <a href="visit.html">Visit</a>
+      <a href="track.html">Track order</a>
+    </nav>
+    <a class="order-link" href="menu.html">Order now <span id="nav-count" hidden>0</span></a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-title"><p class="eyebrow">Restaurant team</p><h1>Kitchen tickets.</h1><p>Move orders through preparation, ready and complete.</p></section>
+<section class="wrap kitchen"><div class="kitchen-toolbar"><p id="queue-status" role="status">Loading tickets…</p><button id="refresh-queue" type="button" class="button dark">Refresh tickets</button></div><p id="queue-error" class="error" role="alert" hidden></p><div id="queue" class="queue-grid"></div></section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Madesu’s Craft Burger, home"><img src="assets/madesus-wordmark.webp" width="382" height="309" alt="Madesu’s Craft Burger" loading="lazy"></a>
+    </div>
+    <nav class="footer-group" aria-label="Explore Madesu’s">
+      <h2>Explore</h2>
+      <a href="menu.html?section=Food">Food menu</a>
+      <a href="menu.html?section=Drinks">Drinks menu</a>
+      <a href="index.html#at-the-table">Our story</a>
+      <a href="index.html#photos">Gallery</a>
+    </nav>
+    <nav class="footer-group" aria-label="Ordering">
+      <h2>Ordering</h2>
+      <a href="menu.html">Order food</a>
+      <a href="track.html">Track an order</a>
+    </nav>
+    <div class="footer-group">
+      <h2>Find us</h2>
+      <address>123 Lower Main Road<br>Observatory, Cape Town</address>
+      <a class="footer-hours" href="visit.html#hours">Daily, 12 pm–11 pm</a>
+      <a class="footer-directions" href="https://www.google.com/maps/search/?api=1&amp;query=123+Lower+Main+Road+Observatory+Cape+Town">Get directions</a>
+      <div class="footer-social" role="group" aria-label="Social media">
+        <a href="https://www.instagram.com/madesus.restaurant/">Instagram</a>
+        <a href="https://www.facebook.com/madesus10">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/common.js"></script></body></html>

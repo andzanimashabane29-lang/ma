@@ -18,7 +18,7 @@ const products = new Map(menu.map(item => [item.id,item]));
 const draft = load(cartKey,{});
 const cart = new Map(menu.filter(({id}) => Number.isInteger(draft[id]) && draft[id] > 0 && draft[id] <= 9).map(({id}) => [id,draft[id]]));
 let pending = load(pendingKey);
-const service = {ordering:false,account:null};
+let service;
 let submitting = false;
 
 const params = new URLSearchParams(location.search);
@@ -84,7 +84,7 @@ function render() {
   access.hidden = !count || !form.hidden;
   lookup('checkout-google').hidden = !service?.ordering || Boolean(service.account);
   lookup('checkout-availability').textContent = !service ? 'Checking online ordering…' :
-    service.ordering ? 'Sign in to send your order to the kitchen.' : 'Online checkout is unavailable on this site. Your basket is for planning your visit.';
+    service.ordering ? 'Sign in to send your order to the kitchen.' : 'Online ordering is currently closed. You can still browse the menu and build a basket.';
   jump.hidden = !count;
   jump.textContent = 'View basket (' + count + ')';
   setCount(count);
@@ -169,6 +169,19 @@ drawMenu();
 updateSeats();
 render();
 
+api('/api/account').then(data => {
+  service = data;
+  const previous = data.orders[0];
+  if (previous) {
+    latest.href = 'track.html#' + previous.id;
+    latest.hidden = false;
+  }
+  if (data.account?.name) lookup('order-name').value ||= data.account.name;
+  render();
+}).catch(() => {
+  service = {ordering:false};
+  render();
+});
 const featured = params.get('item');
 if (products.has(featured)) search.value = products.get(featured).name;
 if (featured) drawMenu();
