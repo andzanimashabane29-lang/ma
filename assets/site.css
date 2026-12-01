@@ -219,3 +219,10 @@ address { font-style:normal; }
   .nav-toggle { gap:.3rem; padding-inline:.2rem; font-size:.875rem; }
   .order-link { padding-inline:.45rem; font-size:.875rem; }
 }
+
+.site-credit { width:min(100%,84rem); margin:1.6rem auto 0; padding-top:1.1rem; border-top:1px solid #333; text-align:center; }
+.site-credit a { display:inline-flex; align-items:center; gap:.65rem; min-height:2.75rem; padding-inline:.45rem; color:#ccc; font-size:.82rem; text-decoration:none; }
+.site-credit strong { color:#fff; font-weight:700; }
+.site-credit a:hover strong { text-decoration:underline; text-underline-offset:.25em; }
+.site-credit-mark { display:grid; place-items:center; width:1.15rem; height:1.15rem; border:1px solid currentColor; color:#fff; }
+.site-credit-mark::before { content:""; width:.34rem; height:.34rem; background:currentColor; }
